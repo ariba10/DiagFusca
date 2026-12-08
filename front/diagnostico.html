@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <title>FUSCA 80 — Diagnóstico guiado</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="diagnostico.css">
+  <script src="theme.js"></script>
+  <script src="parts-data.js"></script>
+  <script src="app-store.js"></script>
+</head>
+<body>
+  <main class="guide-shell">
+    <header class="guide-topline">
+      <a class="brand-link" href="indexv3.html">
+        <span class="brand-mark">F</span>
+        <span><span class="brand-name">FUSCA 80</span><span class="brand-sub">GUIA DE SINTOMAS • VW 1980</span></span>
+      </a>
+      <nav class="guide-actions" aria-label="Navegação">
+        <span class="storage-mode" data-storage-mode aria-live="polite">SALVO NESTE NAVEGADOR</span>
+        <a class="action-button" href="manutencao.html">MANUTENÇÃO</a>
+        <a class="action-button" href="pecas.html">FICHAS</a>
+        <a class="action-button" href="indexv3.html">← DIAGRAMA</a>
+        <button class="action-button" id="themeToggle" type="button" aria-label="Ativar modo claro">☼ MODO CLARO</button>
+      </nav>
+    </header>
+
+    <section class="guide-intro">
+      <div class="eyebrow">/// TRIAGEM ORIENTATIVA</div>
+      <h1>O que o Fusca <span>está fazendo?</span></h1>
+      <p>Escolha um sintoma para ver sistemas relacionados e observações seguras. Isso não identifica a causa com certeza nem substitui um profissional.</p>
+    </section>
+
+    <section class="guide-panel">
+      <label for="symptomSelect">SINTOMA OBSERVADO</label>
+      <select id="symptomSelect"></select>
+      <div id="diagnosticResult" class="diagnostic-result" aria-live="polite"></div>
+    </section>
+    <footer><span>FUSCA 80 // TRIAGEM EDUCATIVA</span><span>Não conduza o veículo se houver risco à segurança.</span></footer>
+  </main>
+  <script src="diagnostico.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <title>FUSCA 80 — Manutenção e histórico</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="manutencao.css">
+  <script src="theme.js"></script>
+  <script src="parts-data.js"></script>
+  <script src="app-store.js"></script>
+</head>
+<body>
+  <main class="maintenance-shell">
+    <header class="maintenance-topline">
+      <a class="brand-link" href="indexv3.html">
+        <span class="brand-mark">F</span>
+        <span><span class="brand-name">FUSCA 80</span><span class="brand-sub">MANUTENÇÃO • VW 1980</span></span>
+      </a>
+      <nav class="maintenance-actions" aria-label="Navegação">
+        <span class="storage-mode" data-storage-mode aria-live="polite">SALVO NESTE NAVEGADOR</span>
+        <a class="action-button" href="diagnostico.html">DIAGNÓSTICO</a>
+        <a class="action-button" href="pecas.html">FICHAS</a>
+        <a class="action-button" href="indexv3.html">← DIAGRAMA</a>
+        <button class="action-button" id="themeToggle" type="button" aria-label="Ativar modo claro">☼ MODO CLARO</button>
+      </nav>
+    </header>
+
+    <section class="maintenance-intro">
+      <div class="eyebrow">/// REGISTRO DO PROPRIETÁRIO</div>
+      <h1>Manutenção <span>em dia.</span></h1>
+      <p>Registre serviços feitos, quilometragem atual e lembretes definidos por você. O projeto não presume intervalos oficiais de manutenção.</p>
+    </section>
+
+    <section class="maintenance-grid">
+      <article class="maintenance-card">
+        <h2>QUILOMETRAGEM ATUAL</h2>
+        <form id="odometerForm" class="stack-form">
+          <label for="currentOdometer">Odômetro (km)<input id="currentOdometer" name="value" type="number" min="0" max="999999999" step="1" required></label>
+          <button class="action-button" type="submit">SALVAR QUILOMETRAGEM</button>
+        </form>
+        <p class="form-feedback" id="odometerFeedback" role="status"></p>
+      </article>
+
+      <article class="maintenance-card">
+        <h2>REGISTRAR SERVIÇO</h2>
+        <form id="serviceForm" class="stack-form">
+          <label for="serviceDate">Data<input id="serviceDate" name="date" type="date" required></label>
+          <label for="serviceOdometer">Quilometragem do serviço<input id="serviceOdometer" name="odometer" type="number" min="0" max="999999999" step="1"></label>
+          <label for="serviceDescription">Serviço realizado<textarea id="serviceDescription" name="description" rows="3" maxlength="1000" required placeholder="Descreva o serviço, peças e observações."></textarea></label>
+          <button class="action-button" type="submit">ADICIONAR AO HISTÓRICO</button>
+        </form>
+        <p class="form-feedback" id="serviceFeedback" role="status"></p>
+      </article>
+
+      <article class="maintenance-card">
+        <h2>CRIAR LEMBRETE</h2>
+        <form id="reminderForm" class="stack-form">
+          <label for="reminderTitle">O que lembrar?<input id="reminderTitle" name="title" maxlength="250" required placeholder="Ex.: revisar freios"></label>
+          <label for="reminderPart">Peça relacionada<select id="reminderPart" name="partId"><option value="">Geral / sem peça específica</option></select></label>
+          <div class="date-mileage-fields">
+            <label for="reminderDate">Data<input id="reminderDate" name="dueDate" type="date"></label>
+            <label for="reminderOdometer">Odômetro (km)<input id="reminderOdometer" name="dueOdometer" type="number" min="0" max="999999999" step="1"></label>
+          </div>
+          <button class="action-button" type="submit">CRIAR LEMBRETE</button>
+        </form>
+        <p class="form-feedback" id="reminderFeedback" role="status"></p>
+      </article>
+    </section>
+
+    <section class="records-grid">
+      <article class="maintenance-card records-card">
+        <div class="records-heading"><h2>LEMBRETES</h2><span id="reminderCount">0</span></div>
+        <div class="record-list" id="reminderList" aria-live="polite"></div>
+      </article>
+      <article class="maintenance-card records-card">
+        <div class="records-heading"><h2>HISTÓRICO DE SERVIÇOS</h2><span id="serviceCount">0</span></div>
+        <div class="record-list" id="serviceList" aria-live="polite"></div>
+      </article>
+    </section>
+    <footer><span>FUSCA 80 // MANUTENÇÃO</span><span>Dados são registros pessoais; valide recomendações com profissional qualificado.</span></footer>
+  </main>
+  <script src="manutencao.js"></script>
+</body>
+</html>

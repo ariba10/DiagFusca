@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+  --theme-bg: #07100b;
+  --theme-panel: #0c1710;
+  --theme-panel-raised: #101e14;
+  --theme-surface: #0a140e;
+  --theme-line: #263b2b;
+  --theme-text: #e2f1e4;
+  --theme-muted: #829787;
+  --theme-green: #83ff85;
+  --theme-green-dim: #4aa95b;
+  --theme-red: #ff6868;
+  --theme-amber: #e6b45e;
+  --zone-electric: #83ff85;
+  --zone-fuel: #e6b45e;
+  --zone-engine: #a6f06a;
+  --zone-transmission: #61d7bd;
+  --zone-chassis: #c5d66b;
+  --zone-brakes: #ee7666;
+  --bg: var(--theme-bg);
+  --panel: var(--theme-panel);
+  --panel-raised: var(--theme-panel-raised);
+  --line: var(--theme-line);
+  --green: var(--theme-green);
+  --green-dim: var(--theme-green-dim);
+  --muted: var(--theme-muted);
+  --red: var(--theme-red);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-bg: #f3f5ef;
+  --theme-panel: #ffffff;
+  --theme-panel-raised: #f8faf5;
+  --theme-surface: #edf1e9;
+  --theme-line: #d3ddcf;
+  --theme-text: #26352b;
+  --theme-muted: #657669;
+  --theme-green: #347b42;
+  --theme-green-dim: #4d8c57;
+  --theme-red: #ba4141;
+  --theme-amber: #9c650e;
+  --zone-electric: #287c3d;
+  --zone-fuel: #a4650c;
+  --zone-engine: #57832a;
+  --zone-transmission: #087c72;
+  --zone-chassis: #78851b;
+  --zone-brakes: #c04c3d;
+}
+
+html[data-theme="light"] body {
+  color: #26352b;
+  background:
+    radial-gradient(ellipse at 50% -20%, #e0eadb 0, transparent 47%),
+    linear-gradient(#f3f5ef, #edf1e9 70%);
+}
+
+html[data-theme="light"] body::after {
+  opacity: .035;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #38473c 4px);
+}
+
+html[data-theme="light"] .brand-mark {
+  text-shadow: 0 0 12px #347b4240;
+  box-shadow: inset 0 0 16px #347b4218, 0 0 16px #347b4218;
+}
+
+html[data-theme="light"] .tag {
+  border-color: #b7c8b5;
+  color: #48664c;
+  background: #ffffff80;
+}
+
+html[data-theme="light"] .hero h1 span { text-shadow: 0 0 22px #347b4228; }
+html[data-theme="light"] .intro { color: #56685a; }
+html[data-theme="light"] .hero-readout { background: linear-gradient(90deg, #347b4215, transparent); }
+
+html[data-theme="light"] .metric,
+html[data-theme="light"] .search,
+html[data-theme="light"] .note,
+html[data-theme="light"] .detail {
+  color: #26352b;
+  background: #ffffff;
+}
+
+html[data-theme="light"] .search { color: #26352b; }
+html[data-theme="light"] .search::placeholder { color: #77877a; }
+html[data-theme="light"] .button {
+  border-color: #91aa91;
+  color: #326b3d;
+  background: #f0f5ed;
+}
+html[data-theme="light"] .button:hover { border-color: #347b42; background: #e2eedf; }
+
+html[data-theme="light"] .panel {
+  border-color: #cbd7c9;
+  background: linear-gradient(145deg, #ffffff, #f3f6f0 70%);
+  box-shadow: 0 16px 50px #52664d18, inset 0 1px #ffffff;
+}
+html[data-theme="light"] .panel-heading { border-color: #d6dfd3; }
+html[data-theme="light"] .panel-title { color: #34483a; }
+html[data-theme="light"] .legend { color: #657669; }
+html[data-theme="light"] .dot { box-shadow: 0 0 7px #347b4260; }
+html[data-theme="light"] .dot.off { box-shadow: 0 0 7px #ba414160; }
+html[data-theme="light"] .line-control { color: #657669; }
+html[data-theme="light"] .line-control input { accent-color: #347b42; }
+
+html[data-theme="light"] .category-bar { border-color: #d6dfd3; background: #edf2e9; }
+html[data-theme="light"] .category-button {
+  border-color: #d2ddce;
+  color: #586b5b;
+  background: #ffffff;
+}
+html[data-theme="light"] .category-button:hover,
+html[data-theme="light"] .category-button[aria-selected="true"] {
+  border-color: #67966a;
+  color: #2f713d;
+  background: #e3efdf;
+}
+html[data-theme="light"] .category-count { color: #718273; }
+html[data-theme="light"] .sector-readout { color: #397647; }
+html[data-theme="light"] .diagram-scroll { scrollbar-color: #a5bba2 #edf2e9; }
+
+html[data-theme="light"] .map-grid { opacity: .72; }
+html[data-theme="light"] #grid path { stroke: #dfe7dc; }
+html[data-theme="light"] .map-heading { fill: #506b53; }
+html[data-theme="light"] .map-caption { fill: #7a8a7b; }
+html[data-theme="light"] .car-body { fill: #e7eee2; stroke: #56805b; }
+html[data-theme="light"] .car-detail { fill: #f5f7f1; stroke: #8ca28a; }
+html[data-theme="light"] .car-glass { fill: #d5e4d7; stroke: #739678; }
+html[data-theme="light"] .car-line { stroke: #9aad98; }
+html[data-theme="light"] .car-door { stroke: #829a80; }
+html[data-theme="light"] .car-door-handle,
+html[data-theme="light"] .car-mirror-stem { stroke: #4a8051; }
+html[data-theme="light"] .car-mirror { fill: #f5f7f1; stroke: #4a8051; }
+html[data-theme="light"] .car-highlight { stroke: #5b9460; }
+html[data-theme="light"] .car-wheel { fill: #354139; stroke: #657768; }
+html[data-theme="light"] .car-wheel-detail { stroke: #809182; }
+html[data-theme="light"] .car-bumper { stroke: #7c9180; }
+html[data-theme="light"] .car-lamp { fill: #ffd879; stroke: #b27b18; filter: drop-shadow(0 0 4px #d5a83b80); }
+html[data-theme="light"] .car-label { fill: #607966; }
+html[data-theme="light"] .harness.electric { stroke: #328149; }
+html[data-theme="light"] .harness.fuel { stroke: #a4650c; }
+html[data-theme="light"] .harness.engine { stroke: #628e38; }
+html[data-theme="light"] .harness.transmission { stroke: #16887d; }
+html[data-theme="light"] .harness.chassis { stroke: #84902e; }
+html[data-theme="light"] .harness.brakes { stroke: #c04c3d; }
+html[data-theme="light"] .pin-ring { fill: #ffffff; }
+html[data-theme="light"] .pin.selected .pin-ring,
+html[data-theme="light"] .pin:focus .pin-ring,
+html[data-theme="light"] .callout:focus .callout-card { stroke: #a16a0c; }
+html[data-theme="light"] .callout-card { fill: #ffffff; stroke: #c5d2c2; }
+html[data-theme="light"] .callout:hover .callout-card,
+html[data-theme="light"] .callout.selected .callout-card { fill: #edf4e9; }
+html[data-theme="light"] .callout-name { fill: #304337; }
+html[data-theme="light"] .callout-system { fill: #718273; }
+html[data-theme="light"] .callout-number { fill: #f7faf4; }
+html[data-theme="light"] .leader { opacity: .56; }
+html[data-theme="light"] .note p { color: #586b5b; }
+html[data-theme="light"] .detail { border-color: #c2d3bf; }
+html[data-theme="light"] .detail-name { color: #2d4032; }
+html[data-theme="light"] footer { color: #718273; }

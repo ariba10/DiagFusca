@@ -1,0 +1,49 @@
+body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--theme-text); font-family: "Segoe UI", Arial, sans-serif; }
+.guide-shell { max-width: 1240px; margin: auto; padding: 26px 34px 42px; }
+.guide-topline, .brand-link, .guide-actions { display: flex; align-items: center; }
+.guide-topline { justify-content: space-between; gap: 20px; margin-bottom: 58px; }
+.brand-link { gap: 13px; color: inherit; text-decoration: none; }
+.brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--theme-green); color: var(--theme-green); font: bold 20px "Courier New", monospace; }
+.brand-name, .brand-sub { display: block; }
+.brand-name { font: bold 15px "Courier New", monospace; letter-spacing: .16em; }
+.brand-sub { margin-top: 4px; color: var(--theme-muted); font: 9px "Courier New", monospace; letter-spacing: .09em; }
+.guide-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.storage-mode { padding: 7px 8px; border: 1px solid var(--theme-line); color: var(--theme-muted); font: 8px "Courier New", monospace; }
+.storage-mode[data-mode="connected"] { border-color: var(--theme-green-dim); color: var(--theme-green); }
+.action-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 8px 11px; border: 1px solid #426b49; color: var(--theme-green); background: #102015; cursor: pointer; text-decoration: none; font: bold 9px "Courier New", monospace; }
+.action-button:hover { border-color: var(--theme-green); }
+.guide-intro { max-width: 780px; margin-bottom: 30px; }
+.eyebrow { color: var(--theme-green); font: 10px "Courier New", monospace; letter-spacing: .17em; }
+h1 { margin: 10px 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.04; letter-spacing: -.04em; }
+h1 span { color: var(--theme-green); }
+.guide-intro p { max-width: 670px; color: var(--theme-muted); font-size: 14px; line-height: 1.7; }
+.guide-panel { padding: clamp(20px, 4vw, 38px); border: 1px solid var(--theme-line); background: linear-gradient(145deg, var(--theme-panel), var(--theme-panel-raised)); box-shadow: 0 14px 45px #0004; }
+.guide-panel > label { display: block; margin-bottom: 9px; color: var(--theme-green); font: bold 10px "Courier New", monospace; letter-spacing: .1em; }
+.guide-panel select { width: 100%; min-height: 46px; padding: 10px; border: 1px solid var(--theme-line); color: var(--theme-text); background: var(--theme-surface); font: 13px "Segoe UI", Arial, sans-serif; }
+.diagnostic-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); gap: 32px; margin-top: 28px; }
+.result-main h2 { margin: 0 0 12px; font-size: 23px; }
+.severity { display: inline-block; margin-bottom: 16px; padding: 6px 9px; border: 1px solid var(--theme-line); color: var(--theme-green); font: bold 9px "Courier New", monospace; }
+.severity.urgent, .severity.critical { border-color: #9c650e; color: var(--theme-amber); }
+.severity.critical { border-color: var(--theme-red); color: var(--theme-red); }
+.safety-note { padding: 12px 14px; border-left: 3px solid var(--theme-amber); color: var(--theme-text); background: var(--theme-surface); font-size: 12px; line-height: 1.6; }
+.safety-note.critical { border-left-color: var(--theme-red); }
+.check-list { margin: 18px 0 0; padding-left: 20px; color: var(--theme-muted); font-size: 13px; line-height: 1.8; }
+.result-parts { padding-left: 24px; border-left: 1px solid var(--theme-line); }
+.result-parts h3 { margin: 0 0 12px; color: var(--theme-green); font: bold 10px "Courier New", monospace; letter-spacing: .1em; }
+.related-parts { display: grid; gap: 7px; }
+.related-part { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 9px 10px; border: 1px solid var(--theme-line); color: var(--theme-text); background: var(--theme-surface); text-decoration: none; font-size: 11px; }
+.related-part:hover { border-color: var(--theme-green-dim); }
+.related-part small { color: var(--theme-muted); font: 8px "Courier New", monospace; white-space: nowrap; }
+.related-part small.failed { color: var(--theme-red); }
+.related-part small.inspection { color: var(--theme-amber); }
+footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--theme-muted); font: 9px "Courier New", monospace; }
+html[data-theme="light"] .guide-panel { box-shadow: 0 14px 45px #52664d18; }
+html[data-theme="light"] .action-button { border-color: #91aa91; color: #326b3d; background: #f0f5ed; }
+@media (max-width: 760px) {
+  .guide-shell { padding: 18px 14px 28px; }
+  .guide-topline { align-items: flex-start; flex-direction: column; margin-bottom: 40px; }
+  .guide-actions { justify-content: flex-start; }
+  .diagnostic-result { grid-template-columns: 1fr; gap: 24px; }
+  .result-parts { padding: 20px 0 0; border-top: 1px solid var(--theme-line); border-left: 0; }
+  footer { flex-direction: column; }
+}

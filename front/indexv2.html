@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100b">
+  <title>FUSCA 80 — Central de Sistemas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07100b;
+      --panel: #0c1710;
+      --panel-raised: #101e14;
+      --line: #263b2b;
+      --green: #83ff85;
+      --green-dim: #4aa95b;
+      --muted: #829787;
+      --red: #ff6868;
+      --mono: "Courier New", monospace;
+      --sans: "Arial Narrow", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: #e2f1e4;
+      background:
+        radial-gradient(ellipse at 50% -20%, #193923 0, transparent 47%),
+        linear-gradient(#07100b, #080e0a 70%);
+      font-family: var(--sans);
+    }
+
+    body::after {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      inset: 0;
+      content: "";
+      opacity: .14;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, #000 4px);
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+
+    .shell { max-width: 1600px; margin: auto; padding: 26px 34px 48px; }
+    .topline, .brand, .top-actions, .status-row, .panel-heading, .legend, .detail-head {
+      display: flex;
+      align-items: center;
+    }
+
+    .topline { justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .brand { gap: 13px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font: bold 20px var(--mono);
+      text-shadow: 0 0 12px #83ff8580;
+      box-shadow: inset 0 0 16px #83ff8518, 0 0 16px #83ff8518;
+    }
+    .brand-name { font: bold 15px var(--mono); letter-spacing: .16em; }
+    .brand-sub { margin-top: 4px; color: var(--muted); font: 10px var(--mono); letter-spacing: .12em; }
+    .top-actions { gap: 10px; }
+    .tag {
+      padding: 7px 10px;
+      border: 1px solid #34543a;
+      color: #a9d8ae;
+      font: 10px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .eyebrow { color: var(--green); font: 11px var(--mono); letter-spacing: .2em; }
+    h1 { margin: 9px 0 8px; font-size: clamp(30px, 5vw, 56px); line-height: .96; letter-spacing: -.035em; }
+    h1 span { color: var(--green); text-shadow: 0 0 22px #83ff8542; }
+    .intro { max-width: 670px; margin: 0; color: #9db0a1; font-size: 14px; line-height: 1.6; }
+    .hero-readout {
+      min-width: 175px;
+      padding: 12px 16px;
+      border-left: 2px solid var(--green);
+      background: linear-gradient(90deg, #83ff8513, transparent);
+      font: 11px var(--mono);
+    }
+    .hero-readout strong { display: block; margin-top: 5px; color: var(--green); font-size: 16px; }
+
+    .status-row { flex-wrap: wrap; gap: 10px; margin: 22px 0 14px; }
+    .metric {
+      min-width: 150px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      background: #0a140e;
+    }
+    .metric-label { color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; }
+    .metric-value { margin-top: 7px; color: var(--green); font: bold 20px var(--mono); }
+    .metric-value small { color: #829787; font-size: 11px; }
+    .toolbar { display: flex; flex: 1; justify-content: flex-end; gap: 8px; }
+    .search {
+      width: min(250px, 100%);
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      outline: none;
+      color: #e2f1e4;
+      background: #0a140e;
+      font: 12px var(--mono);
+    }
+    .search:focus { border-color: var(--green-dim); box-shadow: 0 0 0 2px #83ff8515; }
+    .button {
+      padding: 10px 13px;
+      border: 1px solid #426b49;
+      color: var(--green);
+      background: #102015;
+      cursor: pointer;
+      font: bold 10px var(--mono);
+      letter-spacing: .06em;
+      transition: background .15s, border-color .15s;
+    }
+    .button:hover { border-color: var(--green); background: #17321d; }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid #263d2c;
+      background: linear-gradient(145deg, #0d1911, #09110c 70%);
+      box-shadow: 0 16px 60px #0008, inset 0 1px #ffffff08;
+    }
+    .panel-heading { justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .panel-title { color: #d7e8d9; font: bold 11px var(--mono); letter-spacing: .12em; }
+    .legend { gap: 16px; color: var(--muted); font: 10px var(--mono); }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 9px #83ff85a0; }
+    .dot.off { background: var(--red); box-shadow: 0 0 9px #ff686880; }
+    .line-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font: 9px var(--mono); white-space: nowrap; }
+    .line-control input { width: 104px; accent-color: var(--green); }
+    .line-control output { min-width: 32px; color: var(--green); text-align: right; }
+
+    .diagram-scroll { overflow: auto; scrollbar-color: #37583d #0a120d; }
+    #diagram { display: block; width: 100%; max-width: 1200px; height: auto; }
+    .map-grid { fill: url(#grid); opacity: .65; }
+    .map-panel { fill: #0a140e; stroke: #29432f; stroke-width: 1; }
+    .map-heading { fill: #a4c9a7; font: bold 11px var(--mono); letter-spacing: 1px; }
+    .map-caption { fill: #718876; font: 9px var(--mono); letter-spacing: .8px; }
+    .car-body { fill: #101b14; stroke: #83ff85; stroke-width: 2.4; }
+    .car-detail { fill: #0a130d; stroke: #416749; stroke-width: 1.4; }
+    .car-glass { fill: #13261a; stroke: #6ca976; stroke-width: 1.2; }
+    .car-line { fill: none; stroke: #43684a; stroke-width: 1; }
+    .car-door { fill: none; stroke: #36583d; stroke-width: 1; }
+    .car-door-handle { stroke: #83ff85; stroke-width: 2; opacity: .7; }
+    .car-mirror { fill: #0a130d; stroke: #83ff85; stroke-width: 1.2; }
+    .car-mirror-stem { fill: none; stroke: #83ff85; stroke-width: 2.4; }
+    .car-highlight { fill: none; stroke: #83ff85; stroke-width: 1; opacity: .44; }
+    .car-wheel { fill: #030604; stroke: #5d795f; stroke-width: 1.2; }
+    .car-wheel-detail { fill: none; stroke: #29432e; stroke-width: .8; }
+    .car-bumper { fill: none; stroke: #9dc6a2; stroke-width: 3; }
+    .car-lamp { fill: #c6ff8c; stroke: #83ff85; stroke-width: 1.5; filter: drop-shadow(0 0 5px #83ff85); }
+    .car-label { fill: #74927a; font: 8px var(--mono); letter-spacing: .8px; }
+    .harness { fill: none; stroke-width: 1.2; opacity: .14; stroke-dasharray: 7 7; animation: flow 3.2s linear infinite; }
+    .harness.electric { stroke: #83ff85; }
+    .harness.fuel { stroke: #e6b45e; }
+    .harness.engine { stroke: #a6f06a; }
+    .harness.transmission { stroke: #61d7bd; }
+    .harness.chassis { stroke: #c5d66b; }
+    .harness.brakes { stroke: #ee7666; }
+    .harness.off { stroke: #ff6868; opacity: .65; }
+    @keyframes flow { to { stroke-dashoffset: -56; } }
+    .pin, .part-row { cursor: pointer; transition: opacity .18s; }
+    .pin-ring { fill: #08110b; stroke: var(--pin-color); stroke-width: 1.5; }
+    .pin-number { fill: var(--pin-color); font: bold 8px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .pin-status { fill: var(--green); }
+    .pin.off .pin-ring, .part-row.off .row-number { stroke: var(--red); }
+    .pin.off .pin-number { fill: var(--red); }
+    .pin.off .pin-status { fill: var(--red); }
+    .pin.selected .pin-ring { stroke: #fff3a6; stroke-width: 2.4; }
+    .part-row .row-bg { fill: #0c1710; stroke: #1e3423; stroke-width: 1; }
+    .part-row:hover .row-bg, .part-row.selected .row-bg { fill: #14251a; stroke: #83ff85; }
+    .part-row.off .row-bg { stroke: #633d39; }
+    .row-number { fill: #0a140e; stroke: var(--pin-color); stroke-width: 1; }
+    .row-number-text { fill: var(--pin-color); font: bold 8px var(--mono); text-anchor: middle; dominant-baseline: central; }
+    .row-name { fill: #c9dbcc; font: 9px var(--mono); pointer-events: none; }
+    .row-system { fill: #718876; font: 7px var(--mono); pointer-events: none; }
+    .pin.dim, .part-row.dim { opacity: .16; }
+    .pin.match .pin-ring, .part-row.match .row-bg { stroke: #efff9c; stroke-width: 2; }
+
+    .bottom-row { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; margin-top: 14px; }
+    .note, .detail { min-height: 105px; padding: 15px 17px; border: 1px solid var(--line); background: #0a140e; }
+    .note-label, .detail-label { color: var(--green); font: 10px var(--mono); letter-spacing: .12em; }
+    .note p { max-width: 780px; margin: 9px 0 0; color: #8fa393; font-size: 12px; line-height: 1.55; }
+    .detail { border-color: #34543a; }
+    .detail-head { justify-content: space-between; gap: 10px; }
+    .detail-name { margin: 12px 0 4px; color: #e1efe2; font: bold 12px var(--mono); }
+    .detail-system { color: var(--muted); font: 10px var(--mono); }
+    .detail-state { color: var(--green); font: bold 9px var(--mono); }
+    .detail-state.off { color: var(--red); }
+    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; color: #526656; font: 9px var(--mono); letter-spacing: .08em; }
+
+    @media (max-width: 760px) {
+      .shell { padding: 18px 14px 30px; }
+      .topline { align-items: flex-start; }
+      .top-actions .tag:first-child { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-readout { display: none; }
+      .status-row { align-items: stretch; }
+      .metric { flex: 1; min-width: 115px; }
+      .toolbar { flex-basis: 100%; justify-content: stretch; }
+      .search { flex: 1; width: 100%; }
+      .panel-heading { align-items: flex-start; flex-direction: column; }
+      .bottom-row { grid-template-columns: 1fr; }
+      #diagram { width: 1200px; max-width: none; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-name">FUSCA 80</div>
+          <div class="brand-sub">SISTEMA DE DIAGNÓSTICO • VW 1980</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="tag">EDIÇÃO BOXER 1600</span>
+        <span class="tag">◆ MODO OFICINA</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">/// DIAGRAMA DE SISTEMAS</div>
+        <h1>Máquina simples.<br><span>Engenharia eterna.</span></h1>
+        <p class="intro">Vista superior do Fusca com cada componente marcado no lugar onde atua — da dianteira ao motor boxer traseiro.</p>
+      </div>
+      <div class="hero-readout">STATUS DO VEÍCULO<strong id="heroStatus">● TODOS OS SISTEMAS OK</strong></div>
+    </section>
+
+    <section class="status-row" aria-label="Resumo de funcionamento">
+      <div class="metric"><div class="metric-label">PEÇAS MONITORADAS</div><div class="metric-value"><span id="totalCount">40</span> <small>COMPONENTES</small></div></div>
+      <div class="metric"><div class="metric-label">OPERACIONAIS</div><div class="metric-value"><span id="okCount">40</span> <small>/ <span id="totalSmall">40</span></small></div></div>
+      <div class="metric"><div class="metric-label">FALHAS DETECTADAS</div><div class="metric-value" id="failCount">00</div></div>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="BUSCAR COMPONENTE..." aria-label="Buscar componente">
+        <button class="button" id="restore" type="button">↻ RESTAURAR</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Diagrama interativo dos sistemas do Fusca">
+      <div class="panel-heading">
+        <div class="panel-title">LOCALIZAÇÃO DAS PEÇAS <span style="color:#5d8063">/ VISTA SUPERIOR • FUSCA 1980</span></div>
+        <div class="legend">
+          <span><i class="dot"></i> OPERACIONAL</span>
+          <span><i class="dot off"></i> FALHA</span>
+          <span>01–40 ↔ ÍNDICE DE PEÇAS</span>
+        </div>
+        <div class="line-control">
+          <label for="wireIntensity">INTENSIDADE DAS LINHAS</label>
+          <input id="wireIntensity" type="range" min="0" max="100" value="14" aria-label="Intensidade das linhas de conexão">
+          <output id="wireIntensityValue" for="wireIntensity">14%</output>
+        </div>
+      </div>
+      <div class="diagram-scroll">
+        <svg id="diagram" viewBox="0 0 1200 1160" role="img" aria-label="Vista superior do Fusca com localização de 40 componentes">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#17301d" stroke-width=".6"/>
+            </pattern>
+            <linearGradient id="glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#102017"/>
+              <stop offset=".5" stop-color="#1b3522"/>
+              <stop offset="1" stop-color="#102017"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="1160" class="map-grid"/>
+          <text x="28" y="38" class="map-heading">MAPA DE LOCALIZAÇÃO / DIAGRAMA DE OFICINA</text>
+          <text x="1172" y="38" text-anchor="end" class="map-caption">VISTA SUPERIOR • FUSCA 1980</text>
+
+          <rect x="20" y="680" width="570" height="470" rx="4" class="map-panel"/>
+          <rect x="610" y="680" width="570" height="470" rx="4" class="map-panel"/>
+          <text x="36" y="706" class="map-heading">ÍNDICE DE PEÇAS 01—20</text>
+          <text x="626" y="706" class="map-heading">ÍNDICE DE PEÇAS 21—40</text>
+          <text x="36" y="721" class="map-caption">CADA NÚMERO CORRESPONDE A UM MARCADOR NO CARRO</text>
+          <text x="626" y="721" class="map-caption">CLIQUE NO NÚMERO PARA SIMULAR O ESTADO DA PEÇA</text>
+
+          <g aria-label="Vista superior do Fusca" transform="translate(-120 -45)">
+            <text x="372" y="193" class="car-label">DIANTEIRA</text>
+            <path d="M 440 192 L 374 192 L 389 183 M 374 192 L 389 201" class="car-highlight"/>
+            <text x="1018" y="193" text-anchor="end" class="car-label">TRASEIRA / MOTOR</text>
+            <path d="M 968 192 L 1034 192 L 1019 183 M 1034 192 L 1019 201" class="car-highlight"/>
+
+            <path d="M 348 447 C 348 423 356 405 372 390 L 396 373 C 405 335 427 311 459 307 C 492 303 516 322 529 352 C 548 326 559 301 582 292 C 611 279 654 278 716 278 C 789 278 844 284 874 300 C 900 314 914 333 925 352 C 939 321 962 303 994 307 C 1024 311 1045 336 1054 373 L 1071 390 C 1087 407 1094 426 1094 447 C 1094 468 1087 487 1071 504 L 1054 521 C 1045 558 1024 583 994 587 C 962 591 939 573 925 542 C 914 561 900 580 874 596 C 844 610 789 616 716 616 C 654 616 611 613 582 602 C 559 593 548 568 529 542 C 516 572 492 591 459 587 C 427 583 405 559 396 521 L 372 504 C 356 489 348 470 348 447 Z" class="car-body"/>
+            <path d="M 365 447 C 365 422 376 400 397 385 C 410 346 432 323 460 320 C 488 317 510 338 519 365 C 540 341 558 319 585 308 C 616 296 660 292 716 292 C 785 292 837 297 866 312 C 891 327 906 346 915 365 C 931 337 958 319 991 320 C 1019 321 1040 346 1048 384" class="car-highlight"/>
+            <path d="M 365 447 C 365 472 376 494 397 509 C 410 548 432 571 460 574 C 488 577 510 556 519 529 C 540 553 558 575 585 586 C 616 598 660 602 716 602 C 785 602 837 597 866 582 C 891 567 906 548 915 529 C 931 557 958 575 991 574 C 1019 573 1040 548 1048 510" class="car-highlight"/>
+
+            <path d="M 393 397 C 423 375 470 369 520 382 L 520 512 C 470 525 423 519 393 497 C 407 475 411 464 411 447 C 411 430 407 419 393 397 Z" class="car-detail"/>
+            <path d="M 408 402 C 438 389 475 386 507 394 L 507 500 C 475 508 438 505 408 492" class="car-line"/>
+            <path d="M 535 296 C 556 322 561 350 561 447 C 561 544 556 572 535 598" class="car-line"/>
+            <path d="M 547 321 C 562 342 566 366 566 447 C 566 528 562 552 547 573 Z" fill="url(#glass)" stroke="#5b8b63" stroke-width="1.2"/>
+            <path d="M 576 310 C 634 296 779 296 836 310 L 854 334 L 854 560 L 836 584 C 779 598 634 598 576 584 L 566 560 L 566 334 Z" class="car-detail"/>
+            <path d="M 592 323 C 651 311 767 311 823 323 L 838 340 L 838 554 L 823 571 C 767 583 651 583 592 571 L 581 554 L 581 340 Z" class="car-glass"/>
+            <path d="M 592 323 C 606 343 608 365 608 447 C 608 529 606 551 592 571 M 823 323 C 809 343 807 365 807 447 C 807 529 809 551 823 571" class="car-line"/>
+            <path d="M 616 336 Q 650 323 679 336 L 688 352 L 688 393 Q 681 406 650 406 Q 619 406 611 393 L 611 352 Z" class="car-detail"/>
+            <path d="M 616 493 Q 650 481 679 493 L 688 506 L 688 540 Q 681 552 650 552 Q 619 552 611 540 L 611 506 Z" class="car-detail"/>
+            <path d="M 709 336 Q 743 323 772 336 L 781 352 L 781 393 Q 774 406 743 406 Q 712 406 704 393 L 704 352 Z" class="car-detail"/>
+            <path d="M 709 493 Q 743 481 772 493 L 781 506 L 781 540 Q 774 552 743 552 Q 712 552 704 540 L 704 506 Z" class="car-detail"/>
+            <path d="M 697 330 L 697 564 M 571 447 L 846 447" class="car-line"/>
+            <path d="M 858 292 C 841 320 839 354 839 447 C 839 540 841 574 858 602" class="car-line"/>
+            <path d="M 572 300 C 632 284 790 284 850 300 L 850 324 M 572 594 C 632 610 790 610 850 594 L 850 570" class="car-door"/>
+            <path d="M 700 290 L 700 312 M 700 582 L 700 604" class="car-door"/>
+            <path d="M 738 296 L 754 296 M 738 598 L 754 598" class="car-door-handle"/>
+            <path d="M 869 286 C 888 278 921 279 947 291 L 977 318 L 986 361 L 986 533 L 977 576 L 947 603 C 921 615 888 616 869 608 Z" class="car-detail"/>
+            <ellipse cx="924" cy="447" rx="43" ry="73" class="car-glass"/>
+            <circle cx="924" cy="447" r="31" fill="#0b160f" stroke="#54805c" stroke-width="1.2"/>
+            <circle cx="924" cy="447" r="20" fill="none" stroke="#42694a" stroke-width="1"/>
+            <path d="M 924 416 L 924 478 M 893 447 L 955 447 M 902 425 L 946 469 M 946 425 L 902 469" class="car-line"/>
+            <path d="M 393 412 Q 378 447 393 482 M 1024 412 Q 1040 447 1024 482" class="car-line"/>
+            <path d="M 381 400 L 397 400 M 381 494 L 397 494" stroke="#83ff85" stroke-width="3" opacity=".8"/>
+            <path d="M 472 337 L 516 337 M 472 557 L 516 557" class="car-line"/>
+            <path d="M 490 333 L 490 341 M 498 333 L 498 341 M 490 553 L 490 561 M 498 553 L 498 561" stroke="#83ff85" stroke-width="1.2"/>
+            <path d="M 355 394 Q 337 447 355 500 M 362 399 Q 345 447 362 495" class="car-bumper"/>
+            <path d="M 1087 394 Q 1105 447 1087 500 M 1080 399 Q 1097 447 1080 495" class="car-bumper"/>
+            <circle cx="390" cy="365" r="10" class="car-lamp"/>
+            <circle cx="390" cy="529" r="10" class="car-lamp"/>
+            <rect x="1032" y="353" width="12" height="24" rx="4" class="car-lamp"/>
+            <rect x="1032" y="517" width="12" height="24" rx="4" class="car-lamp"/>
+            <path d="M 873 316 L 978 316 M 872 326 L 980 326 M 872 568 L 980 568 M 873 578 L 978 578" class="car-line"/>
+            <path d="M 558 301 Q 568 301 575 294 M 558 593 Q 568 593 575 600" class="car-mirror-stem"/>
+            <ellipse cx="546" cy="301" rx="12" ry="7" class="car-mirror"/>
+            <ellipse cx="546" cy="593" rx="12" ry="7" class="car-mirror"/>
+            <rect x="425" y="289" width="82" height="42" rx="20" class="car-wheel"/>
+            <rect x="425" y="563" width="82" height="42" rx="20" class="car-wheel"/>
+            <rect x="890" y="289" width="82" height="42" rx="20" class="car-wheel"/>
+            <rect x="890" y="563" width="82" height="42" rx="20" class="car-wheel"/>
+            <path d="M 439 295 L 439 325 M 453 295 L 453 325 M 467 295 L 467 325 M 481 295 L 481 325 M 495 295 L 495 325 M 439 569 L 439 599 M 453 569 L 453 599 M 467 569 L 467 599 M 481 569 L 481 599 M 495 569 L 495 599 M 904 295 L 904 325 M 918 295 L 918 325 M 932 295 L 932 325 M 946 295 L 946 325 M 960 295 L 960 325 M 904 569 L 904 599 M 918 569 L 918 599 M 932 569 L 932 599 M 946 569 L 946 599 M 960 569 L 960 599" class="car-wheel-detail"/>
+            <path d="M 406 347 C 410 315 430 290 466 286 C 502 290 522 315 526 347 M 406 547 C 410 579 430 604 466 608 C 502 604 522 579 526 547 M 871 347 C 875 315 895 290 931 286 C 967 290 987 315 991 347 M 871 547 C 875 579 895 604 931 608 C 967 604 987 579 991 547" class="car-line"/>
+            <text x="465" y="452" class="car-label">PORTA-MALAS</text>
+            <text x="672" y="455" class="car-label">TÚNEL CENTRAL</text>
+            <text x="885" y="552" class="car-label">MOTOR BOXER 1600</text>
+            <text x="675" y="635" class="car-label">CABINE / ASSOALHO</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="bottom-row">
+      <div class="note">
+        <div class="note-label">COMO USAR</div>
+        <p>Os números no desenho marcam a posição aproximada das peças no Fusca e correspondem ao índice ao lado. Clique em um número ou nome para alternar o estado entre operacional e falha. Use a busca para localizar uma peça; “Restaurar” reativa todas.</p>
+      </div>
+      <aside class="detail" aria-live="polite">
+        <div class="detail-head"><div class="detail-label">COMPONENTE SELECIONADO</div><div id="detailState" class="detail-state">● OPERACIONAL</div></div>
+        <div class="detail-name" id="detailName">Nenhuma peça selecionada</div>
+        <div class="detail-system" id="detailSystem">Selecione um nó no diagrama</div>
+      </aside>
+    </section>
+    <footer><span>FUSCA 80 // CENTRAL DE SISTEMAS</span><span>ARQUITETURA BOXER • RESFRIAMENTO A AR</span></footer>
+  </main>
+
+  <script>
+    const rawParts = [
+      ["bateria", "Bateria 12V 45Ah", "Elétrica", 808, 548],
+      ["chave", "Comutador / Chave de Ignição", "Elétrica", 554, 526],
+      ["fusiveis", "Caixa de Fusíveis Torpedo", "Elétrica", 550, 497],
+      ["arranque", "Motor de Arranque (Bendix)", "Elétrica", 995, 449],
+      ["bobina", "Bobina de Ignição Asfáltica", "Ignição", 866, 355],
+      ["platinado", "Platinado e Condensador", "Ignição", 891, 355],
+      ["distribuidor", "Distribuidor Bosch", "Ignição", 916, 355],
+      ["cabos", "Jogo de Cabos de Vela", "Ignição", 941, 355],
+      ["velas", "4 Velas de Ignição W8AC", "Ignição", 966, 355],
+      ["alternador", "Alternador 55A c/ Retificador", "Elétrica", 866, 385],
+      ["faróis", "Faróis Dianteiros e Lanternas", "Iluminação", 390, 365],
+      ["limpador", "Motor do Limpador de Para-brisa", "Conforto", 520, 337],
+      ["buzina", "Buzina e Cornetas", "Segurança", 404, 447],
+      ["tanque", "Tanque de Combustível 41L", "Alimentação", 428, 386],
+      ["filtro-gas", "Filtro de Combustível de Linha", "Alimentação", 634, 518],
+      ["bomba-gas", "Bomba de Combustível Mecânica", "Alimentação", 891, 385],
+      ["carburador", "Carburador Solex H 30 PIC", "Alimentação", 916, 385],
+      ["filtro-ar", "Filtro de Ar Baixo Volume", "Alimentação", 941, 385],
+      ["bloco", "Bloco Motor Boxer 1600", "Motor", 916, 430],
+      ["pistoes", "Pistões, Anéis e camisas", "Motor", 891, 455],
+      ["cabecotes", "Cabeçotes de Admissão/Escape", "Motor", 941, 455],
+      ["bomba-oleo", "Bomba de Óleo Engrenagens", "Lubrificação", 881, 480],
+      ["radiador", "Radiador de Óleo Interno", "Arrefecimento", 966, 430],
+      ["correia", "Correia da Ventoinha", "Arrefecimento", 866, 410],
+      ["ventoinha", "Turbina / Ventoinha do Motor", "Arrefecimento", 891, 410],
+      ["escapamento", "Escapamento e Jotas", "Exaustão", 1010, 480],
+      ["cabo-embreagem", "Cabo de Embreagem", "Transmissão", 828, 493],
+      ["embreagem", "Kit Embreagem (Platô/Disco)", "Transmissão", 850, 468],
+      ["cambio", "Câmbio Manual 4 Marchas", "Transmissão", 859, 442],
+      ["semieixos", "Semieixos e Tulipas", "Transmissão", 985, 505],
+      ["caixa-direcao", "Caixa de Direção Mecânica", "Direção", 444, 462],
+      ["pivos", "Pivôs e Barras de Direção", "Direção", 455, 410],
+      ["susp-dianteira", "Suspensão (Feixes de Molas)", "Suspensão", 425, 470],
+      ["susp-traseira", "Barras de Torção / Facão", "Suspensão", 954, 535],
+      ["amortecedores", "4 Amortecedores Hidráulicos", "Suspensão", 480, 493],
+      ["cilindro", "Cilindro Mestre de Freio Duplo", "Freios", 505, 445],
+      ["flexiveis", "Flexíveis e Canos de Freio", "Freios", 462, 520],
+      ["tambores", "Lonas e Tambores nas 4 Rodas", "Freios", 466, 335],
+      ["freio-mao", "Alavanca e Cabos de Freio de Mão", "Freios", 700, 480],
+      ["rodas", "4 Rodas aro 14 e Pneus", "Rodagem", 931, 584]
+    ];
+
+    const zoneColors = {
+      electric: "#83ff85",
+      fuel: "#e6b45e",
+      engine: "#a6f06a",
+      transmission: "#61d7bd",
+      chassis: "#c5d66b",
+      brakes: "#ee7666"
+    };
+    const zoneForSystem = {
+      "Elétrica": "electric", "Ignição": "electric", "Iluminação": "electric",
+      "Conforto": "electric", "Segurança": "electric",
+      "Alimentação": "fuel",
+      "Motor": "engine", "Lubrificação": "engine", "Arrefecimento": "engine", "Exaustão": "engine",
+      "Transmissão": "transmission",
+      "Direção": "chassis", "Suspensão": "chassis", "Rodagem": "chassis",
+      "Freios": "brakes"
+    };
+    const parts = new Map(rawParts.map((item, index) => {
+      const [id, name, system, x, y] = item;
+      return [id, { id, number: index + 1, name, system, x, y, zone: zoneForSystem[system], ok: true }];
+    }));
+    const markerLocations = {
+      ["faróis"]: [[390, 365], [390, 529], [1038, 365], [1038, 529]],
+      tambores: [[466, 335], [466, 559], [931, 335], [931, 559]],
+      rodas: [[466, 310], [466, 584], [931, 310], [931, 584]]
+    };
+    const links = [
+      ["bateria","chave"], ["bateria","fusiveis"], ["fusiveis","faróis"], ["fusiveis","limpador"], ["fusiveis","buzina"],
+      ["chave","arranque"], ["chave","bobina"], ["bobina","platinado"], ["platinado","distribuidor"], ["distribuidor","cabos"], ["cabos","velas"],
+      ["chave","tanque"], ["tanque","filtro-gas"], ["filtro-gas","bomba-gas"], ["bomba-gas","carburador"], ["carburador","filtro-ar"],
+      ["arranque","bloco"], ["velas","bloco"], ["carburador","bloco"], ["bloco","pistoes"], ["pistoes","cabecotes"],
+      ["bloco","bomba-oleo"], ["bloco","radiador"], ["bloco","correia"], ["correia","ventoinha"], ["correia","alternador"], ["bloco","escapamento"],
+      ["bloco","cabo-embreagem"], ["cabo-embreagem","embreagem"], ["embreagem","cambio"], ["cambio","semieixos"], ["semieixos","rodas"],
+      ["chave","caixa-direcao"], ["caixa-direcao","pivos"], ["pivos","susp-dianteira"], ["susp-dianteira","amortecedores"], ["amortecedores","susp-traseira"],
+      ["chave","cilindro"], ["cilindro","flexiveis"], ["flexiveis","tambores"], ["freio-mao","tambores"], ["tambores","rodas"], ["susp-traseira","rodas"]
+    ];
+
+    const svg = document.getElementById("diagram");
+    const NS = "http://www.w3.org/2000/svg";
+    const wireElements = [];
+    let selectedId = null;
+
+    function element(tag, attrs, parent) {
+      const el = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(attrs || {})) el.setAttribute(key, value);
+      if (parent) parent.appendChild(el);
+      return el;
+    }
+
+    function activate(part) {
+      part.ok = !part.ok;
+      selectedId = part.id;
+      updateSelection();
+    }
+
+    const wireLayer = element("g", { "aria-hidden": "true", transform: "translate(-120 -45)" }, svg);
+
+    links.forEach(([from, to]) => {
+      const a = parts.get(from);
+      const b = parts.get(to);
+      const middleX = (a.x + b.x) / 2;
+      const path = element("path", {
+        d: `M ${a.x} ${a.y} C ${middleX} ${a.y}, ${middleX} ${b.y}, ${b.x} ${b.y}`,
+        class: `harness ${a.zone}`
+      }, wireLayer);
+      wireElements.push({ path, from, to });
+    });
+
+    const wireIntensity = document.getElementById("wireIntensity");
+    const wireIntensityValue = document.getElementById("wireIntensityValue");
+    function updateWireIntensity() {
+      const intensity = Number(wireIntensity.value);
+      wireElements.forEach(({ path }) => { path.style.opacity = String(intensity / 100); });
+      wireIntensityValue.textContent = `${intensity}%`;
+    }
+    wireIntensity.addEventListener("input", updateWireIntensity);
+    updateWireIntensity();
+
+    const pinLayer = element("g", { "aria-label": "Componentes posicionados no carro", transform: "translate(-120 -45)" }, svg);
+    const rowLayer = element("g", { "aria-label": "Índice de peças numeradas" }, svg);
+    const pins = new Map();
+    const rows = new Map();
+
+    function addActivation(node, part) {
+      node.addEventListener("click", () => activate(part));
+      node.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate(part);
+        }
+      });
+    }
+
+    [...parts.values()].forEach(part => {
+      const color = zoneColors[part.zone];
+      const positions = markerLocations[part.id] || [[part.x, part.y]];
+      const partPins = positions.map(([x, y]) => {
+        const pin = element("g", {
+          class: "pin",
+          transform: `translate(${x} ${y})`,
+          tabindex: "0",
+          role: "button",
+          "aria-pressed": "false",
+          "aria-label": `${part.number}. ${part.name}, ${part.system}, operacional`,
+          style: `--pin-color:${color}`
+        }, pinLayer);
+        pin.dataset.id = part.id;
+        element("circle", { r: 11, class: "pin-ring" }, pin);
+        const number = element("text", { y: .5, class: "pin-number" }, pin);
+        number.textContent = String(part.number).padStart(2, "0");
+        element("circle", { cx: 8, cy: -8, r: 2.4, class: "pin-status" }, pin);
+        addActivation(pin, part);
+        return pin;
+      });
+      pins.set(part.id, partPins);
+
+      const isContinuation = part.number > 20;
+      const rowIndex = (part.number - 1) % 20;
+      const x = isContinuation ? 624 : 34;
+      const y = 730 + rowIndex * 21;
+      const row = element("g", {
+        class: "part-row",
+        transform: `translate(${x} ${y})`,
+        tabindex: "0",
+        role: "button",
+        "aria-pressed": "false",
+        "aria-label": `${part.number}. ${part.name}, ${part.system}, operacional`,
+        style: `--pin-color:${color}`
+      }, rowLayer);
+      row.dataset.id = part.id;
+      element("rect", { width: 542, height: 20, rx: 2, class: "row-bg" }, row);
+      element("circle", { cx: 12, cy: 10, r: 7.5, class: "row-number" }, row);
+      const rowNumber = element("text", { x: 12, y: 10, class: "row-number-text" }, row);
+      rowNumber.textContent = String(part.number).padStart(2, "0");
+      const name = element("text", { x: 25, y: 13, class: "row-name" }, row);
+      name.textContent = part.name;
+      const system = element("text", { x: 532, y: 13, "text-anchor": "end", class: "row-system" }, row);
+      system.textContent = part.system.toUpperCase();
+      rows.set(part.id, row);
+      addActivation(row, part);
+    });
+
+    function updateSelection() {
+      parts.forEach(part => {
+        const selected = part.id === selectedId;
+        const row = rows.get(part.id);
+        [...pins.get(part.id), row].forEach(node => {
+          node.classList.toggle("off", !part.ok);
+          node.classList.toggle("selected", selected);
+          node.setAttribute("aria-pressed", String(selected));
+          node.setAttribute("aria-label", `${part.number}. ${part.name}, ${part.system}, ${part.ok ? "operacional" : "falha"}`);
+        });
+      });
+      const part = parts.get(selectedId);
+      document.getElementById("detailName").textContent = part.name;
+      document.getElementById("detailSystem").textContent = `SISTEMA: ${part.system.toUpperCase()}`;
+      const state = document.getElementById("detailState");
+      state.textContent = part.ok ? "● OPERACIONAL" : "● FALHA DETECTADA";
+      state.classList.toggle("off", !part.ok);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let working = 0;
+      parts.forEach(part => { if (part.ok) working++; });
+      const failed = parts.size - working;
+      document.getElementById("totalCount").textContent = parts.size;
+      document.getElementById("totalSmall").textContent = parts.size;
+      document.getElementById("okCount").textContent = working;
+      document.getElementById("failCount").textContent = String(failed).padStart(2, "0");
+      const heroStatus = document.getElementById("heroStatus");
+      heroStatus.textContent = failed ? `● ${failed} FALHA${failed > 1 ? "S" : ""} DETECTADA${failed > 1 ? "S" : ""}` : "● TODOS OS SISTEMAS OK";
+      heroStatus.style.color = failed ? "var(--red)" : "var(--green)";
+      wireElements.forEach(({ path, from, to }) => path.classList.toggle("off", !parts.get(from).ok || !parts.get(to).ok));
+    }
+
+    document.getElementById("search").addEventListener("input", event => {
+      const query = event.target.value.trim().toLocaleLowerCase("pt-BR");
+      parts.forEach(part => {
+        const match = !query || `${part.name} ${part.system}`.toLocaleLowerCase("pt-BR").includes(query);
+        [...pins.get(part.id), rows.get(part.id)].forEach(node => {
+          node.classList.toggle("dim", !match);
+          node.classList.toggle("match", Boolean(query) && match);
+        });
+      });
+    });
+
+    document.getElementById("restore").addEventListener("click", () => {
+      parts.forEach(part => { part.ok = true; });
+      if (selectedId) updateSelection();
+      else updateSummary();
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>

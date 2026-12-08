@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <title>FUSCA 80 — Fichas das Peças</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pecas.css">
+  <script src="theme.js"></script>
+  <script src="parts-data.js"></script>
+  <script src="app-store.js"></script>
+</head>
+<body>
+  <main class="parts-shell">
+    <header class="parts-topline">
+      <a class="brand-link" href="indexv3.html" aria-label="Voltar ao diagrama">
+        <span class="brand-mark">F</span>
+        <span>
+          <span class="brand-name">FUSCA 80</span>
+          <span class="brand-sub">FICHAS DE COMPONENTES • VW 1980</span>
+        </span>
+      </a>
+      <nav class="page-actions" aria-label="Navegação">
+        <span class="storage-mode" data-storage-mode aria-live="polite">SALVO NESTE NAVEGADOR</span>
+        <a class="action-button" href="diagnostico.html">DIAGNÓSTICO</a>
+        <a class="action-button" href="manutencao.html">MANUTENÇÃO</a>
+        <a class="action-button" href="indexv3.html">← DIAGRAMA</a>
+        <button class="action-button" id="themeToggle" type="button" aria-label="Ativar modo claro">☼ MODO CLARO</button>
+      </nav>
+    </header>
+
+    <section class="parts-hero">
+      <div>
+        <div class="eyebrow">/// CATÁLOGO DE COMPONENTES</div>
+        <h1>Ficha de <span>peças.</span></h1>
+        <p>Consulte a função, o setor, o estado, suas observações e o inventário de cada componente.</p>
+      </div>
+      <div class="hero-counts">
+        <div class="catalog-count"><strong id="catalogCount">40</strong><span>PEÇAS CADASTRADAS</span></div>
+        <div class="catalog-count stock-count"><strong id="stockValue">R$ 0,00</strong><span>VALOR DE ESTOQUE REGISTRADO</span></div>
+      </div>
+    </section>
+
+    <section class="parts-toolbar" aria-label="Filtros do catálogo">
+      <label class="sr-only" for="partSearch">Buscar peça</label>
+      <input id="partSearch" type="search" placeholder="BUSCAR PEÇA..." autocomplete="off">
+      <label class="sr-only" for="categoryFilter">Filtrar por setor</label>
+      <select id="categoryFilter"></select>
+      <div class="catalog-summary" id="catalogSummary" aria-live="polite">40 PEÇAS</div>
+    </section>
+
+    <div class="catalog-layout">
+      <section class="catalog-panel" aria-label="Lista de peças">
+        <div class="catalog-panel-heading">
+          <span>COMPONENTES</span>
+          <span id="listCount">40</span>
+        </div>
+        <div class="part-list" id="partList"></div>
+      </section>
+
+      <article class="part-sheet" id="partDetail" aria-live="polite">
+        <div class="sheet-kicker">FICHA DO COMPONENTE</div>
+        <div class="sheet-heading">
+          <div>
+            <div class="sheet-system" id="detailSystem"></div>
+            <h2 id="detailName">Selecione uma peça</h2>
+          </div>
+          <div class="sheet-number" id="detailNumber">--</div>
+        </div>
+        <div class="sheet-status" id="detailStatus">● OPERACIONAL</div>
+        <section class="sheet-section">
+          <h3>FUNÇÃO</h3>
+          <p id="detailDescription">Escolha um componente na lista para abrir sua ficha.</p>
+        </section>
+        <section class="sheet-section">
+          <h3>CONEXÕES NO DIAGRAMA</h3>
+          <div class="related-list" id="relatedList"></div>
+        </section>
+        <section class="sheet-section editor-section">
+          <h3>ESTADO E NOTAS DA PEÇA</h3>
+          <label for="partStatus">Estado registrado</label>
+          <select class="sheet-input" id="partStatus" disabled>
+            <option value="operational">Operacional</option>
+            <option value="inspection">Precisa verificar</option>
+            <option value="failed">Falha observada</option>
+          </select>
+          <label for="partNote">Observações</label>
+          <textarea class="sheet-input" id="partNote" rows="3" maxlength="1500" placeholder="Registre sintomas, inspeções ou detalhes relevantes." disabled></textarea>
+          <label for="partReference">Referência / código / manual</label>
+          <input class="sheet-input" id="partReference" maxlength="500" placeholder="Referência informada pelo usuário" disabled>
+        </section>
+        <section class="sheet-section editor-section">
+          <h3>ESTOQUE E CUSTOS</h3>
+          <div class="inventory-fields">
+            <label>Quantidade<input class="sheet-input" id="partQuantity" type="number" min="0" step="1" inputmode="numeric" disabled></label>
+            <label>Custo unitário (R$)<input class="sheet-input" id="partUnitCost" type="number" min="0" step="0.01" inputmode="decimal" disabled></label>
+          </div>
+          <label for="partInventoryNote">Notas do estoque</label>
+          <textarea class="sheet-input" id="partInventoryNote" rows="2" maxlength="500" placeholder="Local, fornecedor ou condição da peça." disabled></textarea>
+          <p class="inventory-total">VALOR REGISTRADO <strong id="inventoryTotal">R$ 0,00</strong></p>
+        </section>
+        <div class="sheet-actions">
+          <button class="action-button" id="savePart" type="button" disabled>SALVAR FICHA</button>
+          <a class="text-link" id="diagramLink" href="indexv3.html">VER NO DIAGRAMA ↗</a>
+        </div>
+        <p class="save-feedback" id="saveFeedback" role="status" aria-live="polite"></p>
+        <p class="sheet-note">Os estados, custos e anotações são registros do usuário, não uma verificação automática ou cotação. Descrições e conexões são esquemáticas.</p>
+      </article>
+    </div>
+
+    <footer class="parts-footer">
+      <span>FUSCA 80 // CATÁLOGO DE PEÇAS</span>
+      <span>ARQUITETURA BOXER • RESFRIAMENTO A AR</span>
+    </footer>
+  </main>
+  <script src="pecas.js"></script>
+</body>
+</html>
